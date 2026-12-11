@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563EB">
+  <title>Information Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <button class="brand" type="button" data-page="dashboard" aria-label="Open dashboard">
+          <span class="brand-mark"><i class="fa-solid fa-cubes"></i></span>
+          <span class="brand-text">IMS</span>
+        </button>
+        <button class="icon-btn sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Primary navigation">
+        <a class="nav-item active" href="#dashboard" data-page="dashboard"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+        <a class="nav-item" href="#suppliers" data-page="suppliers"><i class="fa-solid fa-truck-field"></i><span>Supplier Information</span></a>
+        <a class="nav-item" href="#buyers" data-page="buyers"><i class="fa-solid fa-users"></i><span>Buyer Information</span></a>
+        <a class="nav-item" href="#inventory" data-page="inventory"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory Information</span></a>
+        <a class="nav-item" href="#products" data-page="products"><i class="fa-solid fa-tags"></i><span>Products Information</span></a>
+        <a class="nav-item" href="#reports" data-page="reports"><i class="fa-solid fa-chart-column"></i><span>Reports &amp; Analytics</span></a>
+        <a class="nav-item" href="#settings" data-page="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </nav>
+      <button class="logout-button" id="logoutButton" type="button"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+          <div>
+            <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <label class="global-search" for="globalSearch">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="globalSearch" type="search" placeholder="Search anything..." autocomplete="off">
+          </label>
+          <button class="icon-btn notification-btn" id="notificationButton" type="button" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i><span class="notification-dot"></span>
+          </button>
+          <div class="profile-menu">
+            <div class="avatar" id="adminAvatar">AM</div>
+            <div class="profile-copy"><strong id="adminName">Alex Morgan</strong><span id="adminRole">Administrator</span></div>
+          </div>
+        </div>
+      </header>
+      <section class="content" id="content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><h2 id="modalTitle"></h2><button class="icon-btn" id="modalClose" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/suppliers.js"></script>
+  <script src="js/buyers.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/inventory.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
